@@ -11,9 +11,22 @@ import type { Agent } from "node:http";
 import path from "node:path";
 import { HttpsProxyAgent } from "https-proxy-agent";
 import { MsEdgeTTS, OUTPUT_FORMAT } from "msedge-tts";
-import { audioSeconds, loadScript, root, saveScript, scriptPath, slugOf } from "./lib";
+import {
+  audioSeconds,
+  loadScript,
+  root,
+  saveScript,
+  scriptPath,
+  slugOf,
+} from "./lib";
 
-const synth = async (tts: MsEdgeTTS, text: string, out: string, rate: string, pitch: string) => {
+const synth = async (
+  tts: MsEdgeTTS,
+  text: string,
+  out: string,
+  rate: string,
+  pitch: string,
+) => {
   const { audioStream } = tts.toStream(text, { rate, pitch });
   await new Promise<void>((resolve, reject) => {
     const file = fs.createWriteStream(out);
@@ -32,8 +45,13 @@ const main = async () => {
   fs.mkdirSync(dir, { recursive: true });
 
   const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
-  const tts = new MsEdgeTTS(proxy ? { agent: new HttpsProxyAgent(proxy) as unknown as Agent } : {});
-  await tts.setMetadata(s.voice.name, OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3);
+  const tts = new MsEdgeTTS(
+    proxy ? { agent: new HttpsProxyAgent(proxy) as unknown as Agent } : {},
+  );
+  await tts.setMetadata(
+    s.voice.name,
+    OUTPUT_FORMAT.AUDIO_24KHZ_96KBITRATE_MONO_MP3,
+  );
 
   for (const [i, sc] of s.scenes.entries()) {
     if (!sc.voice) {
@@ -46,13 +64,18 @@ const main = async () => {
     const sec = audioSeconds(abs);
     sc.voiceFile = rel;
     const need = Math.ceil((sec + 0.35) * 10) / 10;
-    const note = need > sc.durationSec ? ` → kéo cảnh từ ${sc.durationSec}s lên ${need}s` : "";
+    const note =
+      need > sc.durationSec
+        ? ` → kéo cảnh từ ${sc.durationSec}s lên ${need}s`
+        : "";
     if (need > sc.durationSec) sc.durationSec = Math.min(12, need);
     console.log(`🎙️  Cảnh ${i + 1}: ${sec.toFixed(2)}s${note}`);
   }
   tts.close();
   saveScript(p, s);
-  console.log(`✅ Đã lưu giọng đọc vào public/voice/${slug}/ và cập nhật ${path.relative(root, p)}`);
+  console.log(
+    `✅ Đã lưu giọng đọc vào public/voice/${slug}/ và cập nhật ${path.relative(root, p)}`,
+  );
 };
 
 main().catch((e) => {

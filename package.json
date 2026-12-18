@@ -15,17 +15,21 @@
   "repository": {},
   "license": "UNLICENSED",
   "dependencies": {
+    "@react-three/fiber": "^9.8.2",
     "@remotion/cli": "4.0.550",
     "@remotion/google-fonts": "4.0.550",
+    "@remotion/three": "4.0.550",
     "msedge-tts": "^2.1.1",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "remotion": "4.0.550",
+    "three": "^0.187.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@remotion/eslint-config-flat": "4.0.550",
     "@types/react": "19.2.7",
+    "@types/three": "^0.187.0",
     "@types/web": "0.0.166",
     "eslint": "9.19.0",
     "https-proxy-agent": "^5.0.1",

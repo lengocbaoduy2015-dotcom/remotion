@@ -1,10 +1,4 @@
-import { loadFont } from "@remotion/google-fonts/BeVietnamPro";
 import type { ThemeName } from "./schema";
-
-export const { fontFamily } = loadFont("normal", {
-  weights: ["500", "800"],
-  subsets: ["vietnamese", "latin"],
-});
 
 export type Palette = {
   bg: string;

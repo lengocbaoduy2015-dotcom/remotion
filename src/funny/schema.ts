@@ -30,7 +30,51 @@ export const cameras = [
   "punch",
 ] as const;
 
-export const transitions = ["cut", "zoom", "slide-up", "slide-left", "whip", "flash", "glitch"] as const;
+export const transitions = [
+  "cut",
+  "zoom",
+  "slide-up",
+  "slide-left",
+  "whip",
+  "flash",
+  "glitch",
+] as const;
+
+export const styleNames = [
+  "motion",
+  "nguoi-que",
+  "hoat-hinh-2d",
+  "3d",
+  "cinematic",
+  "truyen-tranh",
+  "pixel",
+  "neon",
+] as const;
+
+export const poses = [
+  "idle",
+  "talk",
+  "shock",
+  "laugh",
+  "cry",
+  "facepalm",
+  "wave",
+  "angry",
+  "shrug",
+  "phone",
+  "run",
+] as const;
+
+export const settings = [
+  "none",
+  "office",
+  "home",
+  "cafe",
+  "street",
+  "classroom",
+  "bedroom",
+  "party",
+] as const;
 
 export const musicTracks = ["vui", "hoi-hop", "chill", "none"] as const;
 
@@ -39,16 +83,30 @@ export const musicTracks = ["vui", "hoi-hop", "chill", "none"] as const;
  * voiceFile do lệnh `npm run voice` tự điền.
  */
 const voiceFields = {
-  voice: z.string().max(220).optional().describe("Lời đọc giọng AI cho cảnh này"),
+  voice: z
+    .string()
+    .max(220)
+    .optional()
+    .describe("Lời đọc giọng AI cho cảnh này"),
   voiceFile: z.string().optional().describe("Tự điền bởi npm run voice"),
-  camera: z.enum(cameras).default("static").describe("Chuyển động máy ảo trong cảnh"),
+  camera: z
+    .enum(cameras)
+    .default("static")
+    .describe("Chuyển động máy ảo trong cảnh"),
   // eslint-disable-next-line @remotion/non-pure-animation
-  transition: z.enum(transitions).default("zoom").describe("Cách cảnh này xuất hiện"),
+  transition: z
+    .enum(transitions)
+    .default("zoom")
+    .describe("Cách cảnh này xuất hiện"),
   sfx: z
     .array(
       z.object({
         name: z.enum(sfxNames),
-        atSec: z.number().min(0).default(0).describe("Thời điểm phát, tính từ đầu cảnh"),
+        atSec: z
+          .number()
+          .min(0)
+          .default(0)
+          .describe("Thời điểm phát, tính từ đầu cảnh"),
         volume: z.number().min(0).max(1).default(0.8),
       }),
     )
@@ -124,7 +182,54 @@ export const ctaScene = z.object({
   ...voiceFields,
 });
 
+/** Cảnh diễn: nhân vật (người que, 2D, 3D tuỳ phong cách) thoại và làm động tác. */
+export const skitScene = z.object({
+  type: z.literal("skit"),
+  setting: z.enum(settings).default("none").describe("Bối cảnh"),
+  characters: z
+    .array(
+      z.object({
+        name: z.string().min(1).max(16),
+        gender: z.enum(["nam", "nu"]).default("nam"),
+        color: z.string().optional().describe("Màu áo, ví dụ #ff6fa8"),
+      }),
+    )
+    .min(1)
+    .max(3),
+  beats: z
+    .array(
+      z.object({
+        who: z
+          .number()
+          .int()
+          .min(0)
+          .max(2)
+          .describe("Chỉ số nhân vật nói/làm động tác"),
+        pose: z.enum(poses).default("talk"),
+        line: z
+          .string()
+          .max(70)
+          .optional()
+          .describe("Câu thoại hiện trong bong bóng"),
+        others: z
+          .enum(poses)
+          .default("idle")
+          .describe("Động tác của những nhân vật còn lại"),
+      }),
+    )
+    .min(1)
+    .max(6),
+  caption: z
+    .string()
+    .max(50)
+    .optional()
+    .describe("Chữ lớn phía trên, ví dụ 'POV: ...'"),
+  durationSec: duration,
+  ...voiceFields,
+});
+
 export const scene = z.discriminatedUnion("type", [
+  skitScene,
   hookScene,
   chatScene,
   memeScene,
@@ -141,6 +246,10 @@ export const scriptSchema = z.object({
   title: z.string().min(1),
   topic: z.string().min(1),
   theme: z.enum(themes).default("hong"),
+  style: z
+    .enum(styleNames)
+    .default("motion")
+    .describe("Phong cách hình ảnh của cả video"),
   voice: z
     .object({
       name: z.enum(voices).default("vi-VN-HoaiMyNeural"),
@@ -157,17 +266,25 @@ export const scriptSchema = z.object({
   autoSfx: z
     .boolean()
     .default(true)
-    .describe("Tự thêm tiếng gửi/nhận tin nhắn, tiếng vút khi chuyển cảnh whip"),
+    .describe(
+      "Tự thêm tiếng gửi/nhận tin nhắn, tiếng vút khi chuyển cảnh whip",
+    ),
   subtitles: z.boolean().default(true).describe("Hiện phụ đề lời đọc"),
   scenes: z.array(scene).min(3).max(10),
   caption: z.string().min(1).max(300),
-  hashtags: z.array(z.string().regex(/^#\S+$/)).min(1).max(8),
+  hashtags: z
+    .array(z.string().regex(/^#\S+$/))
+    .min(1)
+    .max(8),
 });
 
 export type Script = z.output<typeof scriptSchema>;
 /** Dạng JSON người/agent viết ra: các trường có mặc định có thể bỏ trống. */
 export type ScriptInput = z.input<typeof scriptSchema>;
 export type Scene = z.infer<typeof scene>;
+export type StyleName = (typeof styleNames)[number];
+export type Pose = (typeof poses)[number];
+export type SettingName = (typeof settings)[number];
 export type ThemeName = (typeof themes)[number];
 
 export const FPS = 30;

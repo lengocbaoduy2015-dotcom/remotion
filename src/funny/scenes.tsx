@@ -7,7 +7,8 @@ import {
   useVideoConfig,
 } from "remotion";
 import type { Scene } from "./schema";
-import { fontFamily, Palette, SAFE } from "./theme";
+import { useStyle } from "./styles";
+import { Palette, SAFE } from "./theme";
 
 type P<T extends Scene["type"]> = {
   scene: Extract<Scene, { type: T }>;
@@ -20,34 +21,37 @@ const usePop = (delay = 0, damping = 12) => {
   return spring({ frame: frame - delay, fps, config: { damping } });
 };
 
-const Safe: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({
-  children,
-  style,
-}) => (
-  <AbsoluteFill
-    style={{
-      paddingTop: SAFE.top,
-      paddingBottom: SAFE.bottom + 160, // chừa chỗ cho phụ đề
-      paddingLeft: SAFE.left,
-      paddingRight: SAFE.right,
-      justifyContent: "center",
-      alignItems: "center",
-      fontFamily,
-      ...style,
-    }}
-  >
-    {children}
-  </AbsoluteFill>
-);
+export { usePop };
 
-const shadow = "0 6px 0 rgba(0,0,0,0.18)";
+export const Safe: React.FC<{
+  children: React.ReactNode;
+  style?: React.CSSProperties;
+}> = ({ children, style }) => {
+  const { font: fontFamily } = useStyle();
+  return (
+    <AbsoluteFill
+      style={{
+        paddingTop: SAFE.top,
+        paddingBottom: SAFE.bottom + 160, // chừa chỗ cho phụ đề
+        paddingLeft: SAFE.left,
+        paddingRight: SAFE.right,
+        justifyContent: "center",
+        alignItems: "center",
+        fontFamily,
+        ...style,
+      }}
+    >
+      {children}
+    </AbsoluteFill>
+  );
+};
 
-const Emoji: React.FC<{ e: string; size: number; delay?: number; wobble?: boolean }> = ({
-  e,
-  size,
-  delay = 0,
-  wobble,
-}) => {
+const Emoji: React.FC<{
+  e: string;
+  size: number;
+  delay?: number;
+  wobble?: boolean;
+}> = ({ e, size, delay = 0, wobble }) => {
   const frame = useCurrentFrame();
   const pop = usePop(delay, 8);
   const rot = wobble ? Math.sin(frame / 4) * 8 : 0;
@@ -70,7 +74,9 @@ export const HookScene: React.FC<P<"hook">> = ({ scene, palette }) => {
   const shake = frame < 12 ? Math.sin(frame * 2.2) * (12 - frame) : 0;
   return (
     <Safe>
-      {scene.emoji ? <Emoji e={scene.emoji} size={220} delay={6} wobble /> : null}
+      {scene.emoji ? (
+        <Emoji e={scene.emoji} size={220} delay={6} wobble />
+      ) : null}
       <div
         style={{
           marginTop: 30,
@@ -133,7 +139,9 @@ export const ChatScene: React.FC<P<"chat">> = ({ scene, palette }) => {
   const visible = appearAt.filter((t) => frame >= t).length;
   const next = scene.messages[visible];
   const typing =
-    next && next.from === "them" && frame >= appearAt[visible] - Math.min(18, step - 2);
+    next &&
+    next.from === "them" &&
+    frame >= appearAt[visible] - Math.min(18, step - 2);
 
   return (
     <Safe style={{ justifyContent: "flex-start" }}>
@@ -175,7 +183,9 @@ export const ChatScene: React.FC<P<"chat">> = ({ scene, palette }) => {
           >
             {scene.contactName.slice(0, 1).toUpperCase()}
           </div>
-          <div style={{ fontSize: 42, fontWeight: 800 }}>{scene.contactName}</div>
+          <div style={{ fontSize: 42, fontWeight: 800 }}>
+            {scene.contactName}
+          </div>
         </div>
         <div
           style={{
@@ -228,6 +238,7 @@ const BigText: React.FC<{
   delay?: number;
 }> = ({ children, palette, size = 76, delay = 0 }) => {
   const pop = usePop(delay);
+  const { textShadow: shadow } = useStyle();
   return (
     <div
       style={{
@@ -262,6 +273,7 @@ export const MemeScene: React.FC<P<"meme">> = ({ scene, palette }) => {
 export const TextScene: React.FC<P<"text">> = ({ scene, palette }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
+  const { textShadow: shadow } = useStyle();
   const words = scene.text.split(/\s+/);
   const per = Math.max(2, Math.floor((durationInFrames * 0.6) / words.length));
   return (
@@ -290,7 +302,11 @@ export const TextScene: React.FC<P<"text">> = ({ scene, palette }) => {
           return (
             <span
               key={i}
-              style={{ opacity: o, transform: `scale(${0.6 + 0.4 * o})`, display: "inline-block" }}
+              style={{
+                opacity: o,
+                transform: `scale(${0.6 + 0.4 * o})`,
+                display: "inline-block",
+              }}
             >
               {w}
             </span>
@@ -339,7 +355,14 @@ const Half: React.FC<{
       {label}
     </div>
     <div style={{ fontSize: 150, lineHeight: 1.1 }}>{emoji}</div>
-    <div style={{ fontSize: 58, fontWeight: 800, textAlign: "center", lineHeight: 1.2 }}>
+    <div
+      style={{
+        fontSize: 58,
+        fontWeight: 800,
+        textAlign: "center",
+        lineHeight: 1.2,
+      }}
+    >
       {text}
     </div>
   </div>

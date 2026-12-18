@@ -19,10 +19,17 @@ import {
   TextScene,
   VersusScene,
 } from "./scenes";
-import { fontFamily, Palette, palettes, SAFE } from "./theme";
+import { SkitScene } from "./SkitScene";
+import { resolveStyle, StyleContext, useStyle } from "./styles";
+import { Palette, palettes, SAFE } from "./theme";
 
-const SceneSwitch: React.FC<{ scene: Scene; palette: Palette }> = ({ scene, palette }) => {
+const SceneSwitch: React.FC<{ scene: Scene; palette: Palette }> = ({
+  scene,
+  palette,
+}) => {
   switch (scene.type) {
+    case "skit":
+      return <SkitScene scene={scene} palette={palette} />;
     case "hook":
       return <HookScene scene={scene} palette={palette} />;
     case "chat":
@@ -39,10 +46,10 @@ const SceneSwitch: React.FC<{ scene: Scene; palette: Palette }> = ({ scene, pale
 };
 
 /** Góc máy ảo: chuyển động liên tục trong suốt cảnh. */
-const Camera: React.FC<{ kind: Scene["camera"]; children: React.ReactNode }> = ({
-  kind,
-  children,
-}) => {
+const Camera: React.FC<{
+  kind: Scene["camera"];
+  children: React.ReactNode;
+}> = ({ kind, children }) => {
   const frame = useCurrentFrame();
   const { durationInFrames, fps } = useVideoConfig();
   const p = Math.min(1, frame / Math.max(1, durationInFrames - 1));
@@ -82,10 +89,10 @@ const Camera: React.FC<{ kind: Scene["camera"]; children: React.ReactNode }> = (
 };
 
 /** Chuyển cảnh: hiệu ứng khi cảnh xuất hiện. */
-const Enter: React.FC<{ kind: Scene["transition"]; children: React.ReactNode }> = ({
-  kind,
-  children,
-}) => {
+const Enter: React.FC<{
+  kind: Scene["transition"];
+  children: React.ReactNode;
+}> = ({ kind, children }) => {
   const frame = useCurrentFrame();
   const c = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
   let style: React.CSSProperties = {};
@@ -98,13 +105,20 @@ const Enter: React.FC<{ kind: Scene["transition"]; children: React.ReactNode }> 
       };
       break;
     case "slide-up":
-      style = { transform: `translateY(${interpolate(frame, [0, 8], [100, 0], c)}%)` };
+      style = {
+        transform: `translateY(${interpolate(frame, [0, 8], [100, 0], c)}%)`,
+      };
       break;
     case "slide-left":
-      style = { transform: `translateX(${interpolate(frame, [0, 8], [100, 0], c)}%)` };
+      style = {
+        transform: `translateX(${interpolate(frame, [0, 8], [100, 0], c)}%)`,
+      };
       break;
     case "whip": {
-      const x = interpolate(frame, [0, 6], [-110, 0], { ...c, easing: (t) => 1 - (1 - t) ** 3 });
+      const x = interpolate(frame, [0, 6], [-110, 0], {
+        ...c,
+        easing: (t) => 1 - (1 - t) ** 3,
+      });
       style = {
         transform: `translateX(${x}%)`,
         filter: `blur(${interpolate(frame, [0, 6], [24, 0], c)}px)`,
@@ -114,7 +128,10 @@ const Enter: React.FC<{ kind: Scene["transition"]; children: React.ReactNode }> 
     case "flash":
       overlay = (
         <AbsoluteFill
-          style={{ background: "#fff", opacity: interpolate(frame, [0, 7], [1, 0], c) }}
+          style={{
+            background: "#fff",
+            opacity: interpolate(frame, [0, 7], [1, 0], c),
+          }}
         />
       );
       break;
@@ -123,7 +140,9 @@ const Enter: React.FC<{ kind: Scene["transition"]; children: React.ReactNode }> 
       const j = on ? ((frame * 37) % 7) - 3 : 0;
       style = {
         transform: `translate(${j * 8}px, ${-j * 3}px)`,
-        filter: on ? `hue-rotate(${j * 40}deg) saturate(${1 + Math.abs(j) * 0.4})` : undefined,
+        filter: on
+          ? `hue-rotate(${j * 40}deg) saturate(${1 + Math.abs(j) * 0.4})`
+          : undefined,
       };
       break;
     }
@@ -141,6 +160,7 @@ const Enter: React.FC<{ kind: Scene["transition"]; children: React.ReactNode }> 
 /** Phụ đề lời đọc, đặt ngay trên vùng giao diện TikTok che ở dưới. */
 const Subtitle: React.FC<{ text: string }> = ({ text }) => {
   const frame = useCurrentFrame();
+  const { font: fontFamily } = useStyle();
   const o = interpolate(frame, [2, 7], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -185,16 +205,26 @@ const collectSfx = (script: Script, fps: number) => {
   for (const sc of script.scenes) {
     const dur = Math.round(sc.durationSec * fps);
     for (const s of sc.sfx) {
-      out.push({ name: s.name, frame: from + Math.round(s.atSec * fps), volume: s.volume });
+      out.push({
+        name: s.name,
+        frame: from + Math.round(s.atSec * fps),
+        volume: s.volume,
+      });
     }
     if (script.autoSfx) {
-      if (sc.transition === "whip" && !sc.sfx.some((s) => s.name === "whoosh" && s.atSec < 0.3)) {
+      if (
+        sc.transition === "whip" &&
+        !sc.sfx.some((s) => s.name === "whoosh" && s.atSec < 0.3)
+      ) {
         out.push({ name: "whoosh", frame: Math.max(0, from - 4), volume: 0.6 });
       }
       if (sc.type === "chat") {
         // Phải khớp nhịp xuất hiện tin nhắn trong ChatScene.
         const start = Math.round(0.25 * fps);
-        const step = Math.max(8, Math.floor((dur * 0.85 - start) / sc.messages.length));
+        const step = Math.max(
+          8,
+          Math.floor((dur * 0.85 - start) / sc.messages.length),
+        );
         sc.messages.forEach((m, i) => {
           out.push({
             name: m.from === "me" ? "send" : "notification",
@@ -228,7 +258,8 @@ const ProgressBar: React.FC<{ color: string }> = ({ color }) => {
 
 export const FunnyVideo: React.FC<ScriptInput> = (input) => {
   const script = useMemo(() => scriptSchema.parse(input), [input]);
-  const palette = palettes[script.theme];
+  const style = useMemo(() => resolveStyle(script.style), [script.style]);
+  const palette = style.palette(palettes[script.theme]);
   const { fps, durationInFrames } = useVideoConfig();
 
   const timeline = useMemo(() => {
@@ -259,40 +290,82 @@ export const FunnyVideo: React.FC<ScriptInput> = (input) => {
     return base * fade;
   };
 
+  const Backdrop = style.Backdrop;
+  const Overlay = style.Overlay;
+
   return (
-    <AbsoluteFill
-      style={{ background: `linear-gradient(160deg, ${palette.bg}, ${palette.bg2})` }}
-    >
-      {timeline.map(({ scene, from, dur }, i) => (
-        <Sequence key={i} from={from} durationInFrames={dur} name={`${i + 1}. ${scene.type}`}>
-          <Enter kind={scene.transition}>
-            <Camera kind={scene.camera}>
-              <SceneSwitch scene={scene} palette={palette} />
-            </Camera>
-          </Enter>
-          {script.subtitles && scene.voice ? <Subtitle text={scene.voice} /> : null}
-          {scene.voiceFile ? <Html5Audio src={staticFile(scene.voiceFile)} /> : null}
-        </Sequence>
-      ))}
-      {sfx.map((s, i) => (
-        <Sequence key={`sfx-${i}`} from={s.frame} name={`sfx ${s.name}`} layout="none">
-          <Html5Audio src={staticFile(`sfx/${s.name}.mp3`)} volume={s.volume} />
-        </Sequence>
-      ))}
-      {script.music.track !== "none" ? (
-        <Html5Audio
-          src={staticFile(`music/${script.music.track}.mp3`)}
-          volume={musicVolume}
-          loop
-        />
-      ) : null}
-      <ProgressBar color={palette.accent} />
-    </AbsoluteFill>
+    <StyleContext.Provider value={style}>
+      <AbsoluteFill
+        style={{
+          background: `linear-gradient(160deg, ${palette.bg}, ${palette.bg2})`,
+        }}
+      >
+        {Backdrop ? <Backdrop palette={palette} /> : null}
+        <AbsoluteFill style={{ filter: style.filter }}>
+          {timeline.map(({ scene, from, dur }, i) => (
+            <Sequence
+              key={i}
+              from={from}
+              durationInFrames={dur}
+              name={`${i + 1}. ${scene.type}`}
+            >
+              <Enter kind={scene.transition}>
+                <Camera kind={scene.camera}>
+                  <SceneSwitch scene={scene} palette={palette} />
+                </Camera>
+              </Enter>
+              {scene.voiceFile ? (
+                <Html5Audio src={staticFile(scene.voiceFile)} />
+              ) : null}
+            </Sequence>
+          ))}
+        </AbsoluteFill>
+        {Overlay ? <Overlay /> : null}
+        {timeline.map(({ scene, from, dur }, i) =>
+          script.subtitles && scene.voice ? (
+            <Sequence
+              key={`sub-${i}`}
+              from={from}
+              durationInFrames={dur}
+              name={`phụ đề ${i + 1}`}
+            >
+              <Subtitle text={scene.voice} />
+            </Sequence>
+          ) : null,
+        )}
+        {sfx.map((s, i) => (
+          <Sequence
+            key={`sfx-${i}`}
+            from={s.frame}
+            name={`sfx ${s.name}`}
+            layout="none"
+          >
+            <Html5Audio
+              src={staticFile(`sfx/${s.name}.mp3`)}
+              volume={s.volume}
+            />
+          </Sequence>
+        ))}
+        {script.music.track !== "none" ? (
+          <Html5Audio
+            src={staticFile(`music/${script.music.track}.mp3`)}
+            volume={musicVolume}
+            loop
+          />
+        ) : null}
+        <ProgressBar color={palette.accent} />
+      </AbsoluteFill>
+    </StyleContext.Provider>
   );
 };
 
-export const calculateFunnyMetadata: CalculateMetadataFunction<ScriptInput> = ({ props }) => {
-  const frames = props.scenes.reduce((s, sc) => s + Math.round(sc.durationSec * FPS), 0);
+export const calculateFunnyMetadata: CalculateMetadataFunction<ScriptInput> = ({
+  props,
+}) => {
+  const frames = props.scenes.reduce(
+    (s, sc) => s + Math.round(sc.durationSec * FPS),
+    0,
+  );
   return {
     durationInFrames: Math.max(1, frames),
     fps: FPS,

@@ -11,7 +11,9 @@ export const scriptPath = (arg: string | undefined) => {
     console.error("Thiếu tên video. Ví dụ: npm run check -- seen-khong-rep");
     process.exit(1);
   }
-  const p = arg.endsWith(".json") ? path.resolve(arg) : path.join(root, "videos", arg, "script.json");
+  const p = arg.endsWith(".json")
+    ? path.resolve(arg)
+    : path.join(root, "videos", arg, "script.json");
   if (!fs.existsSync(p)) {
     console.error(`Không thấy file ${p}`);
     process.exit(1);
@@ -41,10 +43,21 @@ export const saveScript = (p: string, s: Script) =>
 export const audioSeconds = (file: string) => {
   const out = execFileSync(
     "npx",
-    ["remotion", "ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file],
+    [
+      "remotion",
+      "ffprobe",
+      "-v",
+      "error",
+      "-show_entries",
+      "format=duration",
+      "-of",
+      "csv=p=0",
+      file,
+    ],
     { cwd: root, encoding: "utf8", shell: process.platform === "win32" },
   );
   const n = parseFloat(out.trim().split(/\s+/).pop() ?? "");
-  if (!Number.isFinite(n)) throw new Error(`Không đo được thời lượng ${file}: ${out}`);
+  if (!Number.isFinite(n))
+    throw new Error(`Không đo được thời lượng ${file}: ${out}`);
   return n;
 };

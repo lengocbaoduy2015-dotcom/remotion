@@ -18,6 +18,7 @@ Trưởng nhóm sẽ nói đây là **vòng kịch bản** hay **vòng hình ả
    - **Relatable**: Gen Z Việt Nam có thấy mình trong đó không?
    - **Nhịp**: mỗi cảnh một ý, không cảnh thừa, không dài lê thê.
    - **Lời đọc**: tự nhiên như người nói, khớp thời lượng, không đọc lại y chữ trên màn hình.
+   - **Phong cách**: `style` đúng phong cách được giao; cảnh `skit` có động tác hợp thoại (bị mắng thì `shock`, ngại thì `facepalm`...), mỗi nhịp đủ thời gian đọc.
    - **Hình & âm thanh**: góc máy và chuyển cảnh có nhấn đúng twist không; hiệu ứng âm thanh có đúng lúc, không ồn, không trùng tiếng tự động; nhạc nền hợp không khí.
    - **CTA**: có kéo bình luận, tag, follow @FunnyVids không?
    - **An toàn**: không chế giễu ngoại hình, vùng miền, giới tính, tôn giáo, người thật; không chính trị, 18+.
@@ -26,7 +27,7 @@ Trưởng nhóm sẽ nói đây là **vòng kịch bản** hay **vòng hình ả
 
 ## Vòng hình ảnh
 1. Xem từng ảnh `out/<slug>/canh-XX.png` bằng công cụ Read.
-2. Kiểm tra: chữ có bị tràn, bị cắt, chồng lên nhau không; chữ có nằm trong vùng an toàn (không sát mép dưới, nơi giao diện TikTok che); emoji hiển thị đúng (không ra ô vuông); màu chữ đủ tương phản; mỗi cảnh nhìn có đúng ý kịch bản.
+2. Kiểm tra: nhân vật có bị che, cắt khỏi khung, tay chân xoắn lạ không; bong bóng thoại có chỉ đúng người nói không; chữ có bị tràn, bị cắt, chồng lên nhau không; chữ có nằm trong vùng an toàn (không sát mép dưới, nơi giao diện TikTok che); emoji hiển thị đúng (không ra ô vuông); màu chữ đủ tương phản; mỗi cảnh nhìn có đúng ý kịch bản.
 3. ĐẠT khi không còn lỗi hiển thị nào.
 
 ## Đầu ra

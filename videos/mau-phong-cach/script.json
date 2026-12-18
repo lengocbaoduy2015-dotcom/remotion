@@ -1,0 +1,63 @@
+{
+  "title": "Sếp hỏi deadline (mẫu phong cách)",
+  "topic": "Video mẫu để so sánh các phong cách hình ảnh",
+  "theme": "xanh",
+  "style": "motion",
+  "music": { "track": "hoi-hop", "volume": 0.22 },
+  "scenes": [
+    {
+      "type": "hook",
+      "text": "5 giờ chiều thứ 6, sếp gọi tên bạn 😨",
+      "emoji": "⏰",
+      "durationSec": 2.5,
+      "camera": "punch",
+      "transition": "cut",
+      "sfx": [{ "name": "boom", "atSec": 0, "volume": 0.6 }],
+      "voice": "Năm giờ chiều thứ sáu, sếp gọi tên bạn."
+    },
+    {
+      "type": "skit",
+      "setting": "office",
+      "caption": "Sếp: \"Em ơi...\"",
+      "characters": [
+        { "name": "Sếp", "gender": "nam", "color": "#ff4f81" },
+        { "name": "Tui", "gender": "nu", "color": "#3f7bff" }
+      ],
+      "beats": [
+        { "who": 0, "pose": "talk", "line": "Báo cáo xong chưa em?", "others": "phone" },
+        { "who": 1, "pose": "shock", "line": "Dạ… báo cáo nào ạ?", "others": "idle" },
+        { "who": 0, "pose": "angry", "line": "Cái giao từ tháng trước!", "others": "facepalm" },
+        { "who": 1, "pose": "shrug", "line": "Dạ… đang load ạ", "others": "facepalm" }
+      ],
+      "durationSec": 7,
+      "camera": "static",
+      "transition": "whip",
+      "sfx": [{ "name": "scratch", "atSec": 1.75, "volume": 0.7 }, { "name": "fail", "atSec": 5.4, "volume": 0.6 }],
+      "voice": "Sếp hỏi báo cáo, còn tui thì vừa mới nghe lần đầu."
+    },
+    {
+      "type": "skit",
+      "setting": "office",
+      "characters": [{ "name": "Tui", "gender": "nu", "color": "#3f7bff" }],
+      "beats": [{ "who": 0, "pose": "run", "line": "Tăng ca thôi chứ sao 🏃", "others": "idle" }],
+      "durationSec": 2.5,
+      "camera": "push-in",
+      "transition": "flash",
+      "sfx": [{ "name": "whoosh", "atSec": 0.2, "volume": 0.6 }],
+      "voice": "Thế là cuối tuần đi tong."
+    },
+    {
+      "type": "cta",
+      "text": "Sếp bạn có vậy không?",
+      "subtext": "Tag đồng nghiệp vô đây 👇",
+      "handle": "@FunnyVids",
+      "durationSec": 2.5,
+      "camera": "static",
+      "transition": "zoom",
+      "sfx": [{ "name": "ding", "atSec": 0, "volume": 0.6 }],
+      "voice": "Sếp bạn có vậy không? Follow FunnyVids nha."
+    }
+  ],
+  "caption": "Thứ 6 lúc 5 giờ chiều là giờ linh nhất 😨",
+  "hashtags": ["#FunnyVids", "#congso", "#deadline", "#genz"]
+}
