@@ -2,21 +2,43 @@
   "title": "Ôn thi để gặp họ hàng",
   "topic": "Tết sắp về và những câu hỏi của họ hàng",
   "theme": "vang",
-  "voice": { "name": "vi-VN-HoaiMyNeural", "rate": "+15%", "pitch": "+0Hz" },
+  "voice": {
+    "name": "vi-VN-HoaiMyNeural",
+    "rate": "+15%",
+    "pitch": "+0Hz"
+  },
   "scenes": [
     {
       "type": "hook",
       "text": "Còn 1 tháng nữa mới Tết mà tui đã ôn thi 📚",
       "emoji": "🧧",
       "durationSec": 3,
-      "voice": "Còn một tháng nữa mới Tết, mà tui đã bắt đầu ôn thi."
+      "voice": "Còn một tháng nữa mới Tết, mà tui đã bắt đầu ôn thi.",
+      "camera": "punch",
+      "transition": "cut",
+      "sfx": [
+        {
+          "name": "boom",
+          "atSec": 0,
+          "volume": 0.7
+        }
+      ]
     },
     {
       "type": "text",
       "text": "Môn thi: TRẢ LỜI HỌ HÀNG",
       "emoji": "📝",
       "durationSec": 2.5,
-      "voice": "Môn thi, trả lời họ hàng."
+      "voice": "Môn thi, trả lời họ hàng.",
+      "camera": "push-in",
+      "transition": "whip",
+      "sfx": [
+        {
+          "name": "ding",
+          "atSec": 0.3,
+          "volume": 0.6
+        }
+      ]
     },
     {
       "type": "versus",
@@ -27,7 +49,16 @@
       "rightText": "Dạ đủ sống, đủ vui ạ",
       "rightEmoji": "😇",
       "durationSec": 4,
-      "voice": "Câu một, lương bao nhiêu. Đáp án, đủ sống, đủ vui."
+      "voice": "Câu một, lương bao nhiêu. Đáp án, đủ sống, đủ vui.",
+      "camera": "pan-left",
+      "transition": "slide-up",
+      "sfx": [
+        {
+          "name": "pop",
+          "atSec": 1.6,
+          "volume": 0.7
+        }
+      ]
     },
     {
       "type": "versus",
@@ -38,19 +69,49 @@
       "rightText": "Dạ con đang tập trung sự nghiệp",
       "rightEmoji": "💼",
       "durationSec": 4,
-      "voice": "Câu hai, bao giờ cưới. Đáp án, con đang tập trung sự nghiệp."
+      "voice": "Câu hai, bao giờ cưới. Đáp án, con đang tập trung sự nghiệp.",
+      "camera": "pan-right",
+      "transition": "slide-left",
+      "sfx": [
+        {
+          "name": "pop",
+          "atSec": 1.6,
+          "volume": 0.7
+        }
+      ]
     },
     {
       "type": "chat",
       "contactName": "Bác Hai",
       "messages": [
-        { "from": "them", "text": "Ê con" },
-        { "from": "me", "text": "Dạ con chào bác 😇" },
-        { "from": "them", "text": "Con lớn vậy rồi mà sao..." },
-        { "from": "them", "text": "chưa biết gói bánh chưng?" }
+        {
+          "from": "them",
+          "text": "Ê con"
+        },
+        {
+          "from": "me",
+          "text": "Dạ con chào bác 😇"
+        },
+        {
+          "from": "them",
+          "text": "Con lớn vậy rồi mà sao..."
+        },
+        {
+          "from": "them",
+          "text": "chưa biết gói bánh chưng?"
+        }
       ],
       "durationSec": 5,
-      "voice": "Rồi tới ngày thi thật."
+      "voice": "Rồi tới ngày thi thật.",
+      "camera": "static",
+      "transition": "zoom",
+      "sfx": [
+        {
+          "name": "rise",
+          "atSec": 3.3,
+          "volume": 0.5
+        }
+      ]
     },
     {
       "type": "meme",
@@ -58,7 +119,21 @@
       "emoji": "💀",
       "bottom": "Trượt môn từ phút đầu",
       "durationSec": 3,
-      "voice": "Câu này không có trong đề cương. Trượt rồi."
+      "voice": "Câu này không có trong đề cương. Trượt rồi.",
+      "camera": "shake",
+      "transition": "flash",
+      "sfx": [
+        {
+          "name": "scratch",
+          "atSec": 0,
+          "volume": 0.8
+        },
+        {
+          "name": "fail",
+          "atSec": 0.9,
+          "volume": 0.6
+        }
+      ]
     },
     {
       "type": "cta",
@@ -66,9 +141,24 @@
       "subtext": "Tag đứa đang ôn thi chung 👇",
       "handle": "@FunnyVids",
       "durationSec": 3,
-      "voice": "Câu bạn sợ nhất là câu nào? Bình luận cho tui biết, và follow FunnyVids nha."
+      "voice": "Câu bạn sợ nhất là câu nào? Bình luận cho tui biết, và follow FunnyVids nha.",
+      "camera": "push-in",
+      "transition": "whip",
+      "sfx": []
     }
   ],
   "caption": "Ôn kỹ cỡ nào cũng có câu ngoài đề 😭 Tết này bạn sợ bị hỏi câu gì nhất?",
-  "hashtags": ["#FunnyVids", "#tet2027", "#hohang", "#genz", "#hai"]
+  "hashtags": [
+    "#FunnyVids",
+    "#tet2027",
+    "#hohang",
+    "#genz",
+    "#hai"
+  ],
+  "music": {
+    "track": "vui",
+    "volume": 0.22
+  },
+  "autoSfx": true,
+  "subtitles": true
 }

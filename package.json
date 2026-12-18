@@ -9,7 +9,8 @@
     "lint": "eslint src && tsc",
     "check": "tsx scripts/check.ts",
     "voice": "tsx scripts/voice.ts",
-    "render": "tsx scripts/render.ts"
+    "render": "tsx scripts/render.ts",
+    "audio": "python3 scripts/gen-audio.py"
   },
   "repository": {},
   "license": "UNLICENSED",

@@ -27,7 +27,7 @@ const Safe: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }>
   <AbsoluteFill
     style={{
       paddingTop: SAFE.top,
-      paddingBottom: SAFE.bottom,
+      paddingBottom: SAFE.bottom + 110, // chừa chỗ cho phụ đề
       paddingLeft: SAFE.left,
       paddingRight: SAFE.right,
       justifyContent: "center",

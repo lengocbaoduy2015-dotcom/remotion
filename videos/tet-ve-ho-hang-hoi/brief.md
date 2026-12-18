@@ -23,3 +23,17 @@ Twist: đứa nhỏ nhận lì xì xong hỏi "anh lương bao nhiêu mà lì x�
 
 ## Chọn: Góc 1
 Lý do: "ôn thi để gặp họ hàng" là hình ảnh phóng đại dễ hiểu, ai cũng tag được bạn bè. Twist "trúng tủ ngược" cho cú bất ngờ rõ ràng ở cuối.
+
+## Đạo diễn
+Cảnh 1: punch / cut / giật tai ngay frame đầu
+Cảnh 2: push-in / whip / chuyển ý nhanh sang "môn thi"
+Cảnh 3: pan-left / slide-up / như lướt đề cương
+Cảnh 4: pan-right / slide-left / đổi hướng lia để không lặp cảnh 3
+Cảnh 5: static / zoom / máy đứng yên cho người xem đọc tin nhắn, nén trước twist
+Cảnh 6: shake / flash / twist, nháy trắng + rung là cú "toang"
+Cảnh 7: push-in / whip / dồn vào CTA
+
+## Âm thanh
+Nhạc nền `vui` 0.22: chuyện Tết, không khí tươi.
+Cảnh 1 boom 0s · Cảnh 2 ding 0.3s · Cảnh 3, 4 pop khi "Đáp án" bật ra · Cảnh 5 rise cuối cảnh + tiếng tin nhắn tự động · Cảnh 6 scratch 0s, fail 0.9s.
+Giọng vi-VN-HoaiMyNeural +15%.

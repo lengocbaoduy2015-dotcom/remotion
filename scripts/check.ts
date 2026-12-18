@@ -31,11 +31,19 @@ s.scenes.forEach((sc, i) => {
     if (need > sc.durationSec + 0.5)
       warns.push(`Cảnh ${n}: lời đọc ~${need.toFixed(1)}s dài hơn cảnh ${sc.durationSec}s (npm run voice sẽ tự kéo dài).`);
   }
+  for (const fx of sc.sfx) {
+    if (fx.atSec >= sc.durationSec) errors.push(`Cảnh ${n}: hiệu ứng "${fx.name}" ở ${fx.atSec}s nằm ngoài cảnh dài ${sc.durationSec}s.`);
+  }
   if (sc.type === "chat") {
     const perMsg = sc.durationSec / sc.messages.length;
     if (perMsg < 0.9) errors.push(`Cảnh ${n}: tin nhắn hiện quá nhanh (${perMsg.toFixed(2)}s/tin), cần ≥0.9s.`);
   }
 });
+
+const sameCam = s.scenes.filter((sc, i) => i > 0 && sc.camera === s.scenes[i - 1].camera && sc.camera !== "static").length;
+if (s.scenes.every((sc) => sc.camera === "static")) warns.push("Mọi cảnh đều để máy tĩnh, video sẽ thiếu chuyển động.");
+if (sameCam >= 2) warns.push("Nhiều cảnh liền nhau dùng cùng một góc máy, nên đổi để tạo nhịp.");
+if (s.scenes.every((sc) => sc.sfx.length === 0)) warns.push("Chưa có hiệu ứng âm thanh nào (ngoài âm tự động).");
 
 if (!s.hashtags.some((h) => h.toLowerCase() === "#funnyvids")) warns.push("Thiếu hashtag #FunnyVids.");
 

@@ -1,7 +1,7 @@
-import type { Script } from "./schema";
+import type { ScriptInput } from "./schema";
 
 /** Kịch bản mẫu, dùng làm mặc định khi mở Remotion Studio. */
-export const sampleScript: Script = {
+export const sampleScript: ScriptInput = {
   title: "Mẫu",
   topic: "Video mẫu",
   theme: "hong",

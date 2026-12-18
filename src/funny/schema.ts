@@ -5,10 +5,55 @@ import { z } from "zod";
  * Biên kịch viết ra file JSON theo schema này, Remotion dựng video từ nó.
  */
 
-/** Lời đọc AI cho cảnh (tuỳ chọn). voiceFile do lệnh `npm run voice` tự điền. */
+export const sfxNames = [
+  "whoosh",
+  "pop",
+  "ding",
+  "notification",
+  "send",
+  "boom",
+  "scratch",
+  "typing",
+  "fail",
+  "rise",
+  "cash",
+] as const;
+
+export const cameras = [
+  "static",
+  "push-in",
+  "pull-out",
+  "pan-left",
+  "pan-right",
+  "shake",
+  "dutch",
+  "punch",
+] as const;
+
+export const transitions = ["cut", "zoom", "slide-up", "slide-left", "whip", "flash", "glitch"] as const;
+
+export const musicTracks = ["vui", "hoi-hop", "chill", "none"] as const;
+
+/**
+ * Trường chung cho mọi cảnh: lời đọc AI, góc máy, chuyển cảnh, hiệu ứng âm thanh.
+ * voiceFile do lệnh `npm run voice` tự điền.
+ */
 const voiceFields = {
   voice: z.string().max(220).optional().describe("Lời đọc giọng AI cho cảnh này"),
   voiceFile: z.string().optional().describe("Tự điền bởi npm run voice"),
+  camera: z.enum(cameras).default("static").describe("Chuyển động máy ảo trong cảnh"),
+  // eslint-disable-next-line @remotion/non-pure-animation
+  transition: z.enum(transitions).default("zoom").describe("Cách cảnh này xuất hiện"),
+  sfx: z
+    .array(
+      z.object({
+        name: z.enum(sfxNames),
+        atSec: z.number().min(0).default(0).describe("Thời điểm phát, tính từ đầu cảnh"),
+        volume: z.number().min(0).max(1).default(0.8),
+      }),
+    )
+    .max(6)
+    .default([]),
 };
 
 const duration = z
@@ -103,16 +148,29 @@ export const scriptSchema = z.object({
       pitch: z.string().default("+0Hz"),
     })
     .default({ name: "vi-VN-HoaiMyNeural", rate: "+15%", pitch: "+0Hz" }),
+  music: z
+    .object({
+      track: z.enum(musicTracks).default("vui"),
+      volume: z.number().min(0).max(1).default(0.22),
+    })
+    .default({ track: "vui", volume: 0.22 }),
+  autoSfx: z
+    .boolean()
+    .default(true)
+    .describe("Tự thêm tiếng gửi/nhận tin nhắn, tiếng vút khi chuyển cảnh whip"),
+  subtitles: z.boolean().default(true).describe("Hiện phụ đề lời đọc"),
   scenes: z.array(scene).min(3).max(10),
   caption: z.string().min(1).max(300),
   hashtags: z.array(z.string().regex(/^#\S+$/)).min(1).max(8),
 });
 
-export type Script = z.infer<typeof scriptSchema>;
+export type Script = z.output<typeof scriptSchema>;
+/** Dạng JSON người/agent viết ra: các trường có mặc định có thể bỏ trống. */
+export type ScriptInput = z.input<typeof scriptSchema>;
 export type Scene = z.infer<typeof scene>;
 export type ThemeName = (typeof themes)[number];
 
 export const FPS = 30;
 
-export const totalSeconds = (s: Pick<Script, "scenes">) =>
+export const totalSeconds = (s: { scenes: { durationSec: number }[] }) =>
   s.scenes.reduce((sum, sc) => sum + sc.durationSec, 0);
