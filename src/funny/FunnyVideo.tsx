@@ -151,7 +151,7 @@ const Subtitle: React.FC<{ text: string }> = ({ text }) => {
         position: "absolute",
         left: SAFE.left,
         right: SAFE.right,
-        bottom: SAFE.bottom - 150,
+        bottom: SAFE.bottom,
         display: "flex",
         justifyContent: "center",
         opacity: o,
