@@ -8,6 +8,7 @@ export const LIMITS = {
   text: 110,
   punchline: 70,
   photoTotalText: 300,
+  reelPunchline: 100,
 };
 
 const text = (max: number) => z.string().trim().min(1).max(max);
@@ -36,7 +37,7 @@ export const bdPostSchema = z.object({
 export const bdReelSchema = z.object({
   hook: text(LIMITS.headline),
   scenes: z.array(lineSchema).min(1).max(6),
-  punchline: text(LIMITS.punchline),
+  punchline: text(LIMITS.reelPunchline),
   cta: text(LIMITS.punchline),
 });
 
