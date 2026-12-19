@@ -4,8 +4,17 @@ import { Bubble, Logo } from "./Parts";
 import type { BDPostProps } from "./schema";
 import { theme } from "./theme";
 
-export const BDPost: React.FC<BDPostProps> = ({ headline, lines, punchline }) => {
-  const bubbleSize = lines.length > 2 ? 34 : 40;
+export const BDPost: React.FC<BDPostProps> = ({
+  headline,
+  lines,
+  punchline,
+}) => {
+  // Shrink text as the post gets denser so the punchline always stays in frame.
+  const total = lines.reduce((n, l) => n + l.text.length, 0);
+  const bubbleSize =
+    total > 200 ? 30 : total > 120 || lines.length > 2 ? 34 : 40;
+  const headlineSize = headline.length > 36 ? 52 : 64;
+  const gap = lines.length > 3 ? 22 : 34;
   return (
     <AbsoluteFill
       style={{
@@ -13,7 +22,7 @@ export const BDPost: React.FC<BDPostProps> = ({ headline, lines, punchline }) =>
         padding: 70,
         display: "flex",
         flexDirection: "column",
-        gap: 36,
+        gap: 30,
         fontFamily: theme.font,
       }}
     >
@@ -21,7 +30,7 @@ export const BDPost: React.FC<BDPostProps> = ({ headline, lines, punchline }) =>
       <div
         style={{
           fontWeight: 800,
-          fontSize: 64,
+          fontSize: headlineSize,
           lineHeight: 1.32,
           color: theme.coffee,
         }}
@@ -31,10 +40,11 @@ export const BDPost: React.FC<BDPostProps> = ({ headline, lines, punchline }) =>
       <div
         style={{
           flex: 1,
+          minHeight: 0,
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          gap: 34,
+          gap,
         }}
       >
         {lines.map((l, i) => (
@@ -46,7 +56,7 @@ export const BDPost: React.FC<BDPostProps> = ({ headline, lines, punchline }) =>
           background: theme.accent,
           color: "white",
           fontWeight: 800,
-          fontSize: 44,
+          fontSize: 40,
           lineHeight: 1.25,
           padding: "26px 34px",
           borderRadius: 28,

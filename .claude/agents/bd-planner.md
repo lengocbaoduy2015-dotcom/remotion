@@ -24,5 +24,5 @@ Bạn là người lên ý tưởng cho trang hài B&D (Mèo & Chó, dân văn p
    `props` khớp đúng schema trong `src/bd/schema.ts`:
    - photo → `{ headline, lines: [{ who: "cat"|"dog"|"narrator", text }] (1–4), punchline }`
    - reel → `{ hook, scenes: [{ who, text }] (1–6, nên 3–4), punchline, cta }`
-   Chữ trên hình ngắn: headline/hook ≤ 70 ký tự, mỗi text ≤ 110 ký tự.
+   Giới hạn (schema sẽ từ chối nếu vượt): headline/hook ≤ 60 ký tự, mỗi text ≤ 110, punchline/cta ≤ 70; bài ảnh tổng chữ các bong bóng ≤ 300.
 5. Trả về: đường dẫn brief, dạng bài, góc hài (1 dòng).

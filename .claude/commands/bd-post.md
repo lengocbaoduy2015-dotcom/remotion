@@ -15,15 +15,21 @@ Chạy nhóm agent theo thứ tự, mỗi bước bằng Agent tool với đúng
 4. **Trình bày bản xem trước cho người dùng** (không gọi publisher ở bước này):
    - Gửi file ảnh/video (SendUserFile nếu có, không thì nêu đường dẫn) và dán nguyên caption.
    - Kết quả review.
+   - Nếu sau 2 vòng sửa review vẫn `CẦN SỬA`, nói rõ trong bản xem trước là bài chưa đạt và chưa thể đăng.
    - Hỏi: "Đăng ngay, hẹn giờ (cho mình biết giờ), hay sửa gì?"
      Với Reels, nói rõ: không hẹn giờ được, và video sẽ được đưa lên nhánh `bd-media` công khai của repo để Facebook tải về
      (hoặc người dùng đưa URL riêng).
    Rồi **kết thúc lượt** và chờ người dùng trả lời.
 5. Khi người dùng trả lời:
-   - Muốn sửa → giao agent liên quan, review lại, quay lại bước 4.
+   - Muốn sửa (kể cả "đăng đi nhưng sửa X") → giao agent liên quan, review lại, quay lại bước 4. Không đăng bản chưa xem.
+   - Hẹn giờ → tự đổi thành ngày giờ cụ thể theo giờ Việt Nam (UTC+7; lấy ngày hôm nay bằng `TZ=Asia/Ho_Chi_Minh date`),
+     nhắc lại cho người dùng ("Hẹn 20:00 thứ Bảy 20/12, đúng không?") và chỉ đăng khi họ xác nhận.
    - Đồng ý rõ ràng → gọi **bd-publisher** với: slug, `DUYỆT: "<nguyên văn câu trả lời>"`, giờ hẹn nếu có,
      và với Reels: có được phép đẩy lên nhánh `bd-media` không (chỉ khi người dùng đồng ý).
    - Trả lời mơ hồ → hỏi lại, không đăng.
 6. Báo kết quả đăng (id/link bài, hoặc lý do chưa đăng).
 
 Không bao giờ gọi bd-publisher khi người dùng chưa đồng ý rõ ràng trong lượt trả lời gần nhất.
+Chỉ bd-publisher được gọi công cụ đăng bài của Windsor (tạo bài, tải ảnh lên). Bạn (phiên chính) không tự gọi chúng,
+kể cả khi publisher trả về "CHƯA ĐĂNG" — khi đó báo lý do cho người dùng và dừng.
+Mỗi bài chỉ đăng một lần: publisher từ chối nếu đã có `published.json`.

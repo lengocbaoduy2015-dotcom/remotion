@@ -10,6 +10,6 @@ Bạn dựng ảnh cho bài B&D.
 3. Render (luôn dùng wrapper, không gọi `remotion still` trực tiếp vì nó lặng lẽ điền chữ mẫu):
    `node scripts/bd-render.mjs post posts/<slug>/props.json posts/<slug>/image.png`
    Nếu báo "Invalid props", sửa props.json theo thông báo rồi render lại. Chưa có `node_modules` thì `npm install` trước.
-4. Mở `image.png` (Read) và tự kiểm tra: chữ không tràn khung, không chồng lên nhau, emoji hiện đúng, dấu tiếng Việt đúng.
+4. Mở `image.png` (Read) và tự kiểm tra: khung cam câu chốt hiện đủ ở đáy ảnh, chữ không tràn khung, không chồng lên nhau, emoji hiện đúng, dấu tiếng Việt đúng.
    Nếu tràn: rút gọn chữ trong props.json (không sửa mẫu), render lại. Tối đa 3 lần.
 5. Trả về đường dẫn ảnh và 1 dòng nhận xét.

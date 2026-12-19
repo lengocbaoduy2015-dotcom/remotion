@@ -12,11 +12,15 @@ const targets = {
 };
 const t = targets[kind];
 if (!t || !propsFile || !out) {
-  console.error("Usage: node scripts/bd-render.mjs <post|reel> <props.json> <output>");
+  console.error(
+    "Usage: node scripts/bd-render.mjs <post|reel> <props.json> <output>",
+  );
   process.exit(2);
 }
 
-const result = t.schema.safeParse(JSON.parse(fs.readFileSync(propsFile, "utf8")));
+const result = t.schema.safeParse(
+  JSON.parse(fs.readFileSync(propsFile, "utf8")),
+);
 if (!result.success) {
   console.error(`Invalid props for ${t.id}:`);
   for (const issue of result.error.issues) {

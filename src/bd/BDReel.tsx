@@ -58,7 +58,12 @@ const Big: React.FC<{ text: string; color: string; bg?: string }> = ({
   </AbsoluteFill>
 );
 
-export const BDReel: React.FC<BDReelProps> = ({ hook, scenes, punchline, cta }) => {
+export const BDReel: React.FC<BDReelProps> = ({
+  hook,
+  scenes,
+  punchline,
+  cta,
+}) => {
   const body = REEL_FRAMES - HOOK - OUTRO;
   const per = Math.floor(body / scenes.length);
   return (
