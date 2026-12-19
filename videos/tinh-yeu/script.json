@@ -1,0 +1,254 @@
+{
+  "title": "Soft launch người yêu và chiếc đồng hồ của bố",
+  "topic": "Tình yêu Gen Z: công khai nhẹ người yêu bằng ảnh nắm tay, bị bố bóc phốt trong bình luận",
+  "theme": "hong",
+  "style": "hoat-hinh-2d",
+  "voice": {
+    "name": "vi-VN-HoaiMyNeural",
+    "rate": "+15%",
+    "pitch": "+0Hz"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "text": "Soft launch người yêu… bị bố hard launch hộ",
+      "emoji": "🤝",
+      "durationSec": 3,
+      "voice": "Định công khai nhẹ người yêu, ai ngờ bố mình công khai giùm luôn.",
+      "camera": "punch",
+      "transition": "cut",
+      "sfx": [
+        {
+          "name": "pop",
+          "atSec": 0
+        }
+      ]
+    },
+    {
+      "type": "skit",
+      "setting": "bedroom",
+      "caption": "Kế hoạch công khai nhẹ",
+      "characters": [
+        {
+          "name": "Em",
+          "gender": "nu",
+          "color": "#ff6fa8"
+        },
+        {
+          "name": "Anh",
+          "gender": "nam",
+          "color": "#4f8cff"
+        }
+      ],
+      "beats": [
+        {
+          "who": 0,
+          "pose": "talk",
+          "line": "Đăng ảnh nắm tay thôi, không lộ mặt nha",
+          "others": "idle"
+        },
+        {
+          "who": 1,
+          "pose": "shrug",
+          "line": "Khoan, tay anh trông hơi nghèo...",
+          "others": "idle"
+        },
+        {
+          "who": 1,
+          "pose": "laugh",
+          "line": "Để anh mượn đồng hồ xịn của bố!",
+          "others": "shock"
+        },
+        {
+          "who": 0,
+          "pose": "laugh",
+          "line": "Sang liền! Chụp thôi!",
+          "others": "wave"
+        }
+      ],
+      "durationSec": 7,
+      "voice": "Ảnh nắm tay, giấu mặt. Nhưng tay anh hơi nghèo, nên lén mượn đồng hồ xịn của bố.",
+      "camera": "static",
+      "transition": "whip",
+      "sfx": [
+        {
+          "name": "ding",
+          "atSec": 3.5
+        }
+      ]
+    },
+    {
+      "type": "chat",
+      "contactName": "Bình luận (128)",
+      "messages": [
+        {
+          "from": "them",
+          "text": "Linh: ai đây ai đây 👀"
+        },
+        {
+          "from": "them",
+          "text": "Tuấn: tay ai mà sang thế"
+        },
+        {
+          "from": "them",
+          "text": "Mai: đồng hồ xịn vậy, đại gia hả"
+        },
+        {
+          "from": "me",
+          "text": "bí mật nha 🤫"
+        }
+      ],
+      "durationSec": 5,
+      "voice": "Ảnh vừa đăng, cả friend list nhảy vào đoán như thám tử.",
+      "camera": "static",
+      "transition": "slide-up"
+    },
+    {
+      "type": "skit",
+      "setting": "bedroom",
+      "characters": [
+        {
+          "name": "Em",
+          "gender": "nu",
+          "color": "#ff6fa8"
+        },
+        {
+          "name": "Anh",
+          "gender": "nam",
+          "color": "#4f8cff"
+        }
+      ],
+      "beats": [
+        {
+          "who": 0,
+          "pose": "phone",
+          "line": "Hơn trăm bình luận rồi anh ơi!",
+          "others": "phone"
+        },
+        {
+          "who": 1,
+          "pose": "laugh",
+          "line": "Thấy chưa, nhờ cái đồng hồ đó",
+          "others": "laugh"
+        }
+      ],
+      "durationSec": 4.5,
+      "voice": "Hai đứa ngồi đếm bình luận, sướng rơn.",
+      "camera": "push-in",
+      "transition": "cut",
+      "sfx": [
+        {
+          "name": "rise",
+          "atSec": 3.0
+        }
+      ]
+    },
+    {
+      "type": "chat",
+      "contactName": "Bình luận nổi bật nhất 🔥",
+      "messages": [
+        {
+          "from": "them",
+          "text": "Bố: Đẹp đấy."
+        },
+        {
+          "from": "them",
+          "text": "Bố: Nhưng tối nay về trả đồng hồ cho bố."
+        }
+      ],
+      "durationSec": 4.5,
+      "voice": "Rồi bình luận được thích nhiều nhất xuất hiện.",
+      "camera": "punch",
+      "transition": "flash",
+      "sfx": [
+        {
+          "name": "scratch",
+          "atSec": 2.0,
+          "volume": 1
+        }
+      ]
+    },
+    {
+      "type": "skit",
+      "setting": "home",
+      "caption": "Lộ sạch",
+      "characters": [
+        {
+          "name": "Bố",
+          "gender": "nam",
+          "color": "#8a6d3b"
+        },
+        {
+          "name": "Anh",
+          "gender": "nam",
+          "color": "#4f8cff"
+        },
+        {
+          "name": "Em",
+          "gender": "nu",
+          "color": "#ff6fa8"
+        }
+      ],
+      "beats": [
+        {
+          "who": 0,
+          "pose": "angry",
+          "line": "Đồng hồ của bố đâu con?",
+          "others": "shock"
+        },
+        {
+          "who": 1,
+          "pose": "cry",
+          "line": "Con chỉ mượn chụp một tấm thôi mà",
+          "others": "idle"
+        },
+        {
+          "who": 2,
+          "pose": "facepalm",
+          "line": "Anh ơi… bố anh vừa gửi lời mời kết bạn cho em",
+          "others": "shock"
+        }
+      ],
+      "durationSec": 6,
+      "voice": "Soft launch được đúng một tiếng, bố hard launch luôn cả hai đứa.",
+      "camera": "static",
+      "transition": "whip",
+      "sfx": [
+        {
+          "name": "fail",
+          "atSec": 4.0
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "text": "Tag ngay đứa đang soft launch người yêu",
+      "subtext": "Bạn từng soft launch bằng gì?",
+      "handle": "@FunnyVids",
+      "durationSec": 4,
+      "voice": "Đứa nào đang giấu người yêu, tag nó vào đây! Follow FunnyVids nha.",
+      "camera": "pull-out",
+      "transition": "zoom",
+      "sfx": [
+        {
+          "name": "pop",
+          "atSec": 0.3
+        }
+      ]
+    }
+  ],
+  "caption": "Soft launch người yêu kiểu Gen Z: chỉ khoe bàn tay, ai ngờ bố vào bình luận đòi đồng hồ. Bạn từng soft launch bằng gì?",
+  "hashtags": [
+    "#FunnyVids",
+    "#softlaunch",
+    "#tinhyeu",
+    "#genz",
+    "#nguoiyeu",
+    "#haihuoc"
+  ],
+  "music": {
+    "track": "vui",
+    "volume": 0.22
+  },
+  "autoSfx": true
+}

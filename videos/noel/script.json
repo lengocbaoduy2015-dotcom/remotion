@@ -1,0 +1,166 @@
+{
+  "title": "Hội FA rã đám đêm Noel",
+  "topic": "Noel: nhóm bạn độc thân thề đi chơi chung rồi lần lượt quay xe",
+  "theme": "xanh",
+  "voice": {
+    "name": "vi-VN-HoaiMyNeural",
+    "rate": "+15%",
+    "pitch": "+0Hz"
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "text": "POV: hội FA thề Noel này không ai bỏ ai",
+      "emoji": "🎄",
+      "durationSec": 3,
+      "voice": "Hội FA thề đi Noel chung, và cái kết hơi sai sai.",
+      "camera": "punch",
+      "transition": "cut",
+      "sfx": [
+        {
+          "name": "pop",
+          "atSec": 0,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "type": "chat",
+      "contactName": "Hội FA 🎄",
+      "messages": [
+        {
+          "from": "them",
+          "text": "Noel này đi chơi chung nha cả hội"
+        },
+        {
+          "from": "me",
+          "text": "chốt"
+        },
+        {
+          "from": "them",
+          "text": "đứa nào bỏ là nghỉ chơi luôn"
+        },
+        {
+          "from": "me",
+          "text": "thề 🤞"
+        }
+      ],
+      "durationSec": 4,
+      "voice": "Mùng một tháng mười hai, cả hội thề thốt.",
+      "camera": "static",
+      "transition": "slide-up"
+    },
+    {
+      "type": "chat",
+      "contactName": "Hội FA 🎄",
+      "messages": [
+        {
+          "from": "them",
+          "text": "Vy: ê tối 24 tui có hẹn rồi nha"
+        },
+        {
+          "from": "them",
+          "text": "Tú: sorry tui bận đi với người ta 🙈"
+        },
+        {
+          "from": "them",
+          "text": "Khoa: tui cũng... có người rủ rồi"
+        },
+        {
+          "from": "me",
+          "text": "ủa???"
+        }
+      ],
+      "durationSec": 5,
+      "voice": "Càng gần Noel, từng đứa lần lượt quay xe.",
+      "camera": "static",
+      "transition": "slide-up"
+    },
+    {
+      "type": "text",
+      "text": "Ok tui cũng có hẹn luôn (cho đỡ quê)",
+      "emoji": "🙂",
+      "durationSec": 4,
+      "voice": "Còn mỗi tui, thì tui cũng nói có hẹn luôn, cho đỡ quê.",
+      "camera": "push-in",
+      "transition": "whip",
+      "sfx": [
+        {
+          "name": "rise",
+          "atSec": 2.5,
+          "volume": 0.7
+        }
+      ]
+    },
+    {
+      "type": "meme",
+      "top": "Tối 24/12, ra quán trà sữa một mình",
+      "emoji": "😶",
+      "bottom": "Cả hội ở đây, mỗi đứa một bàn",
+      "durationSec": 5.5,
+      "voice": "Tối hai mươi bốn ra quán trà sữa. Cả hội ngồi đó, mỗi đứa một bàn. Đứng hình.",
+      "camera": "static",
+      "transition": "flash",
+      "sfx": [
+        {
+          "name": "scratch",
+          "atSec": 0,
+          "volume": 0.9
+        },
+        {
+          "name": "pop",
+          "atSec": 0.6,
+          "volume": 0.8
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Noel vẫn đi chung đó chứ. Chỉ là... khác bàn 🧋",
+      "emoji": "🎅",
+      "durationSec": 3.5,
+      "voice": "Vậy là lời thề vẫn giữ nha, Noel vẫn đi chung, chỉ là khác bàn.",
+      "camera": "dutch",
+      "transition": "cut",
+      "sfx": [
+        {
+          "name": "fail",
+          "atSec": 0.3,
+          "volume": 0.7
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "text": "Hội bạn có đứa nào \"có hẹn\" kiểu này không?",
+      "subtext": "Tag nguyên hội FA của bạn vô đây 👇",
+      "handle": "@FunnyVids",
+      "durationSec": 3.5,
+      "voice": "Tag ngay đứa hay có hẹn nhất hội vô đây, rồi follow FunnyVids nha.",
+      "camera": "static",
+      "transition": "zoom",
+      "sfx": [
+        {
+          "name": "ding",
+          "atSec": 0,
+          "volume": 0.7
+        }
+      ]
+    }
+  ],
+  "caption": "Thề không ai bỏ ai, cuối cùng vẫn đi chung, chỉ là khác bàn 🎄 Hội bạn của bạn có đứa nào \"có hẹn\" như này không?",
+  "hashtags": [
+    "#FunnyVids",
+    "#noel",
+    "#giangsinh",
+    "#FA",
+    "#docthan",
+    "#genz"
+  ],
+  "autoSfx": true,
+  "subtitles": true,
+  "music": {
+    "track": "vui",
+    "volume": 0.22
+  }
+}

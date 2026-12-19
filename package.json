@@ -1,27 +1,40 @@
 {
-  "name": "template-empty",
+  "name": "funnyvids-agent-team",
   "version": "1.0.0",
-  "description": "My Remotion video",
+  "description": "Đội AI agent làm video hài FunnyVids bằng Remotion",
   "scripts": {
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "check": "tsx scripts/check.ts",
+    "voice": "tsx scripts/voice.ts",
+    "render": "tsx scripts/render.ts",
+    "audio": "python3 scripts/gen-audio.py"
   },
   "repository": {},
   "license": "UNLICENSED",
   "dependencies": {
-    "@remotion/cli": "^4.0.0",
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/cli": "4.0.550",
+    "@remotion/google-fonts": "4.0.550",
+    "@remotion/three": "4.0.550",
+    "msedge-tts": "^2.1.1",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "remotion": "^4.0.0"
+    "remotion": "4.0.550",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@remotion/eslint-config-flat": "^4.0.0",
+    "@remotion/eslint-config-flat": "4.0.550",
     "@types/react": "19.2.7",
+    "@types/three": "^0.187.0",
     "@types/web": "0.0.166",
     "eslint": "9.19.0",
+    "https-proxy-agent": "^5.0.1",
     "prettier": "3.8.1",
+    "tsx": "^4.23.16",
     "typescript": "5.9.3"
   },
   "private": true
