@@ -22,7 +22,7 @@ export const BDPost: React.FC<BDPostProps> = ({ headline, lines, punchline }) =>
         style={{
           fontWeight: 800,
           fontSize: 64,
-          lineHeight: 1.15,
+          lineHeight: 1.32,
           color: theme.coffee,
         }}
       >

@@ -60,3 +60,4 @@ Thành thật đi: kỷ lục kẹt xe lâu nhất của bạn là bao nhiêu ph
 - Mẫu ảnh `BDPost` (1080×1350) và Reels `BDReel` (1080×1920, 15s) trong `src/bd/`.
 - Màu: nền vàng ấm `#FFE8A3`, nâu cà phê `#4B2E1E`, cam `#FF7A3D`. Font Be Vietnam Pro.
 - Chữ trên hình ngắn hơn caption: mỗi bong bóng ≤ 110 ký tự, headline ≤ 70 ký tự.
+- Không dùng emoji 📅 / 🗓️ trên hình: font emoji vẽ sẵn ngày "July 17". Dùng ⏰ ☕ 😩 thay thế.
