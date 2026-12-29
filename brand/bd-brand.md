@@ -58,6 +58,8 @@ Thành thật đi: kỷ lục kẹt xe lâu nhất của bạn là bao nhiêu ph
 
 ## Hình ảnh
 - Mẫu ảnh `BDPost` (1080×1350) và Reels `BDReel` (1080×1920, 15s) trong `src/bd/`.
+- Âm thanh Reels: nhạc nền vui tươi tự tạo (`scripts/make-bd-audio.mjs`, không lo bản quyền), tiếng "bụp" mỗi cảnh, "ting" ở câu chốt.
+  Muốn dùng nhạc riêng: thay `public/audio/bd-music.wav` bằng file cùng tên (nhạc có bản quyền hợp lệ).
 - Màu: nền vàng ấm `#FFE8A3`, nâu cà phê `#4B2E1E`, cam `#FF7A3D`. Font Be Vietnam Pro.
 - Chữ trên hình ngắn hơn caption: headline ≤ 60 ký tự, mỗi bong bóng ≤ 110, punchline ≤ 70 (reel ≤ 100); ảnh: tổng chữ các bong bóng ≤ 300.
 - Không dùng emoji 📅 / 🗓️ trên hình: font emoji vẽ sẵn ngày "July 17". Dùng ⏰ ☕ 😩 thay thế.

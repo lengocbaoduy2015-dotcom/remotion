@@ -14,4 +14,6 @@ Bạn dựng Reels cho bài B&D.
    `npx remotion ffmpeg -y -v error -ss <giây> -i posts/<slug>/reel.mp4 -frames:v 1 -vf scale=360:-1 posts/<slug>/frame-<n>.png`
    với giây = 1, 7, 14. Mở từng ảnh: chữ không tràn, emoji và dấu đúng.
    Nếu tràn: rút gọn chữ trong props.json, render lại. Tối đa 3 lần.
-5. Trả về đường dẫn video, các khung hình và 1 dòng nhận xét.
+5. Kiểm tra âm thanh: `node scripts/test-bd-reel-audio.mjs posts/<slug>/reel.mp4` phải in `PASS`.
+   Mẫu có sẵn nhạc nền, tiếng "bụp" mỗi cảnh và tiếng "ting" ở câu chốt; không cần thêm gì.
+6. Trả về đường dẫn video, các khung hình và 1 dòng nhận xét.
